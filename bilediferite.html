@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiple Balls Animation</title>
+    <style>
+        canvas {
+            border: 1px solid black;
+            display: block;
+            margin: 20px auto;
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="myCanvas" width="500" height="400"></canvas>
+
+<script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Definim bilele într-un array, fiecare cu culoare diferită
+    const balls = [
+        { x: canvas.width / 2, y: canvas.height / 2, dx: 2, dy: 2, ballRadius: 10, color: '#FF5733' }, // roșu
+        { x: 100, y: 100, dx: 3, dy: 3, ballRadius: 15, color: '#33FF57' }, // verde
+        { x: 400, y: 300, dx: 4, dy: -3, ballRadius: 12, color: '#3357FF' }, // albastru
+        { x: 200, y: 150, dx: -2, dy: 2, ballRadius: 20, color: '#F1C40F' }, // galben
+        { x: 150, y: 50, dx: 2, dy: -2, ballRadius: 18, color: '#8E44AD' }, // violet
+        { x: 250, y: 200, dx: -3, dy: -3, ballRadius: 14, color: '#E74C3C' }, // roșu deschis
+        { x: 350, y: 250, dx: 3, dy: 2, ballRadius: 16, color: '#1ABC9C' }, // turcoaz
+        { x: 50, y: 100, dx: 4, dy: 4, ballRadius: 10, color: '#34495E' }, // gri
+        { x: 450, y: 350, dx: -4, dy: -4, ballRadius: 22, color: '#E67E22' }, // portocaliu
+        { x: 300, y: 100, dx: 2, dy: -3, ballRadius: 12, color: '#9B59B6' }  // mov
+    ];
+
+    function drawBall(ball) {
+        ctx.beginPath();
+        ctx.arc(ball.x, ball.y, ball.ballRadius, 0, Math.PI * 2);
+        ctx.fillStyle = ball.color;
+        ctx.fill();
+        ctx.closePath();
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        balls.forEach(ball => {
+            drawBall(ball);
+
+            // Detectare coliziuni cu marginile canvas-ului
+            if (ball.x + ball.dx > canvas.width - ball.ballRadius || ball.x + ball.dx < ball.ballRadius) {
+                ball.dx = -ball.dx;
+            }
+
+            if (ball.y + ball.dy > canvas.height - ball.ballRadius || ball.y + ball.dy < ball.ballRadius) {
+                ball.dy = -ball.dy;
+            }
+
+            // Actualizarea poziției bilelor
+            ball.x += ball.dx;
+            ball.y += ball.dy;
+        });
+    }
+
+    setInterval(draw, 10); // Redesenăm canvas-ul la fiecare 10ms
+</script>
+
+</body>
+</html>

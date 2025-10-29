@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaic Church Image</title>
+    <style>
+        canvas {
+            border: 1px solid black;
+            display: block;
+            margin: 20px auto;
+            background-color: #87CEEB; /* Fundal cer albastru */
+        }
+    </style>
+</head>
+<body>
+
+<canvas id="myCanvas" width="800" height="600"></canvas>
+
+<script>
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+
+    // Dimensiunile mozaicului
+    const tileSize = 20;
+    const rows = canvas.height / tileSize;
+    const cols = canvas.width / tileSize;
+
+    // Date pentru mozaic
+    const mosaic = [];
+
+    // Culoarea și animația fiecărei plăci
+    function createMosaic() {
+        for (let row = 0; row < rows; row++) {
+            mosaic[row] = [];
+            for (let col = 0; col < cols; col++) {
+                mosaic[row][col] = {
+                    x: col * tileSize,
+                    y: row * tileSize,
+                    color: getRandomColor(),
+                    size: tileSize
+                };
+            }
+        }
+    }
+
+    // Generează o culoare aleatorie
+    function getRandomColor() {
+        const letters = '0123456789ABCDEF';
+        let color = '#';
+        for (let i = 0; i < 6; i++) {
+            color += letters[Math.floor(Math.random() * 16)];
+        }
+        return color;
+    }
+
+    // Desenează mozaicul
+    function drawMosaic() {
+        mosaic.forEach(row => {
+            row.forEach(tile => {
+                ctx.fillStyle = tile.color;
+                ctx.fillRect(tile.x, tile.y, tile.size, tile.size);
+            });
+        });
+    }
+
+    // Mișcare de animație a plăcilor
+    function animateMosaic() {
+        mosaic.forEach(row => {
+            row.forEach(tile => {
+                tile.x += Math.sin((tile.y / 20) + (Date.now() / 500)) * 0.5;
+                tile.y += Math.cos((tile.x / 20) + (Date.now() / 500)) * 0.5;
+            });
+        });
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        animateMosaic();
+        drawMosaic();
+    }
+
+    createMosaic();
+    setInterval(draw, 30); // Redesenăm canvas-ul la fiecare 30ms
+</script>
+
+</body>
+</html>
